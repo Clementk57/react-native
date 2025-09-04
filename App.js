@@ -1,20 +1,56 @@
+import 'react-native-gesture-handler';
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
 
-export default function App() {
+import ObstaclesScreen from './screens/ObstaclesScreen';
+import AddObstacleScreen from './screens/AddObstacleScreen';
+import ContactsScreen from './screens/ContactsScreen';
+
+const Stack = createNativeStackNavigator();
+const Tabs = createBottomTabNavigator();
+
+function TabsRoot() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Tabs.Navigator
+      screenOptions={({ route }) => ({
+        headerTitleAlign: 'center',
+        tabBarActiveTintColor: '#1f6feb',
+        tabBarStyle: { paddingVertical: 6, height: 60 },
+        tabBarIcon: ({ focused, size }) => {
+          const name =
+            route.name === 'Obstacles'
+              ? (focused ? 'alert-circle' : 'alert-circle-outline')
+              : (focused ? 'people' : 'people-outline');
+          return <Ionicons name={name} size={size} />;
+        },
+      })}
+    >
+      <Tabs.Screen name="Obstacles" component={ObstaclesScreen} />
+      <Tabs.Screen name="Contacts" component={ContactsScreen} />
+    </Tabs.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <NavigationContainer>
+      <StatusBar style="auto" />
+      <Stack.Navigator>
+        <Stack.Screen
+          name="HomeTabs"
+          component={TabsRoot}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddObstacle"
+          component={AddObstacleScreen}
+          options={{ title: 'Nouvel obstacle' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

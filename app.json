@@ -1,29 +1,17 @@
 {
   "expo": {
-    "name": "rn-offline-obstacles",
+    "name": "Transport Obstacles",
     "slug": "rn-offline-obstacles",
+    "scheme": "rnobstacles",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "android": { "package": "com.company.rnobstacles" },
+    "ios": { "supportsTablet": false }
   }
 }
